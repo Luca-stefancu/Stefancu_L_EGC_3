@@ -146,9 +146,10 @@ public abstract class Scene : IDisposable
     public static Matrix3 NormalMatrix(Matrix4 model)
     {
         // TODO 8.2: matricea normalelor = transpusa inversei părții 3 × 3 a matricei model
-        //   (Matrix3.Invert, Matrix3.Transpose). Până atunci folosim partea 3 × 3 a matricei model:
-        //   corect pentru rotații și scalări uniforme, GREȘIT pentru scalări neuniforme.
-        return new Matrix3(model);
+        //   (Matrix3.Invert, Matrix3.Transpose).
+        Matrix3 mat3 = new Matrix3(model);
+        Matrix3.Invert(mat3, out Matrix3 inverted);
+        return Matrix3.Transpose(inverted);
     }
 
     /// <summary>Desenează normalele obiectelor luminate, ca segmente galbene (tasta V).</summary>
